@@ -81,6 +81,23 @@ footer .brand{color:#edf4ff;margin-bottom:8px}
       </div>
     </section>
 
+<section class="market-section chart-section">
+  <p class="eyebrow">MARKET ANALYSIS</p>
+  <h2>Crypto Price Charts</h2>
+
+  <div class="market-tabs">
+    <button class="chart-coin active" data-symbol="BTCUSDT">Bitcoin</button>
+    <button class="chart-coin" data-symbol="ETHUSDT">Ethereum</button>
+    <button class="chart-coin" data-symbol="SOLUSDT">Solana</button>
+  </div>
+
+  <p id="chartStatus" class="loading">Loading chart...</p>
+
+  <div style="height:280px;position:relative;margin-top:20px">
+    <canvas id="priceChart"></canvas>
+  </div>
+</section>
+
     <footer>
       <div class="brand">NEXORA EXCHANGE</div>
       <p>Informational market display only. No trading or financial services.</p>
@@ -88,7 +105,7 @@ footer .brand{color:#edf4ff;margin-bottom:8px}
     </footer>
 
   </main>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
