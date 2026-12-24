@@ -220,3 +220,53 @@ document.querySelectorAll(".chart-coin").forEach(button => {
 });
 
 loadPriceChart("BTCUSDT");
+
+async function loadCryptoPrices() {
+  feedStatus.textContent = "Updating market statistics...";
+
+  try {
+    const response = await fetch(
+      "https://data-api.binance.vision/api/v3/ticker/24hr"
+    );
+
+    if (!response.ok) throw new Error("Feed unavailable");
+
+    const data = await response.json();
+
+    markets.crypto.items.forEach(item => {
+      const ticker = data.find(coin => coin.symbol === item[2]);
+      const element = document.getElementById("price-" + item[1]);
+
+      if (!ticker || !element) return;
+
+      const price = Number(ticker.lastPrice);
+      const change = Number(ticker.priceChangePercent);
+      const high = Number(ticker.highPrice);
+      const low = Number(ticker.lowPrice);
+
+      const color = change >= 0 ? "#36d6a0" : "#ff7185";
+      const sign = change >= 0 ? "+" : "";
+
+      element.innerHTML = `
+        <div>$${price.toLocaleString("en-US", {
+          maximumFractionDigits: 6
+        })}</div>
+        <div style="color:${color};font-size:12px;margin-top:5px">
+          ${sign}${change.toFixed(2)}% (24h)
+        </div>
+        <div style="color:#91a5bc;font-size:10px;margin-top:5px">
+          High: $${high.toLocaleString("en-US")}
+          <br>
+          Low: $${low.toLocaleString("en-US")}
+        </div>
+      `;
+    });
+
+    feedStatus.textContent =
+      "Live crypto statistics · " + new Date().toLocaleTimeString();
+
+  } catch (error) {
+    feedStatus.textContent = "Market feed temporarily unavailable";
+  }
+}
+
