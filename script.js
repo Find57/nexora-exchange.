@@ -269,4 +269,13 @@ async function loadCryptoPrices() {
     feedStatus.textContent = "Market feed temporarily unavailable";
   }
 }
+const marketSearch = document.getElementById("marketSearch");
 
+marketSearch.addEventListener("input", function () {
+  const query = this.value.toLowerCase().trim();
+
+  document.querySelectorAll("#marketList .market-row").forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(query) ? "flex" : "none";
+  });
+});
