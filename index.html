@@ -1,305 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<title>Nexora Exchange | Crypto Trading</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>Nexora Exchange | Global Markets</title>
+  
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#edf3ff;font-family:Arial,sans-serif}
-header{padding:20px;background:#101a2b;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26354d}
-.logo{font-size:21px;font-weight:900;letter-spacing:1px;color:#50b9ff}
-.tag{font-size:10px;color:#42d9a2;border:1px solid #286c59;padding:6px;border-radius:6px}
-main{max-width:900px;margin:auto;padding:16px;padding-bottom:95px}
-h2{font-size:19px}
-.card{background:#111d30;border:1px solid #263650;border-radius:14px;padding:17px;margin:15px 0}
-.muted{color:#91a3bd;font-size:12px}
-.balance{font-size:32px;font-weight:bold;margin:10px 0;color:white}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.green{color:#36d6a0}
-.blue{color:#50b9ff}
-.market{padding:14px 0;border-bottom:1px solid #29364b}
-.market:last-child{border:0}
-.coin{display:flex;align-items:center;gap:12px}
-.coinicon{width:38px;height:38px;border-radius:50%;background:#263a57;display:grid;place-items:center;font-weight:bold}
-.price{font-weight:bold;text-align:right}
-button,input,select{font:inherit}
-button{border:0;border-radius:9px;padding:12px;cursor:pointer;font-weight:bold}
-.primary{background:#368cf5;color:white}
-.buy{background:#24b98b;color:#061c16;flex:1}
-.sell{background:#ed6273;color:white;flex:1}
-.secondary{background:#263750;color:white}
-.btnrow{display:flex;gap:10px;margin-top:13px}
-input,select{width:100%;background:#091426;color:white;border:1px solid #344966;padding:13px;border-radius:9px;margin:8px 0 15px}
-label{font-size:12px;color:#a7b8d0}
-.tabs{position:fixed;bottom:0;left:0;width:100%;background:#101a2b;border-top:1px solid #263650;display:flex;justify-content:space-around;padding:12px 3px}
-.tab{background:none;color:#9aabc4;font-size:11px;padding:8px 5px}
-.tab.active{color:#50b9ff}
-.view{display:none}
-.view.active{display:block}
-.notice{background:#302a19;color:#f4d38b;padding:12px;border-radius:9px;font-size:12px;line-height:1.6}
-.small{font-size:12px;color:#91a3bd}
-#message{font-size:13px;color:#40d9a0;min-height:20px;margin-top:10px}
-footer{text-align:center;color:#7789a4;font-size:11px;padding:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07111f;color:#edf4ff;font-family:Arial,sans-serif}
+.topbar{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1c2c42;background:#091525}
+.brand{font-size:19px;font-weight:800;letter-spacing:2px}
+.brand span{color:#28c8e8}
+.market-status{font-size:10px;color:#36d6a0;border:1px solid #245d50;padding:8px 12px;border-radius:20px}
+.container{max-width:1150px;margin:auto;padding:35px 5%}
+.hero{padding:55px 0 65px}
+.eyebrow{font-size:11px;color:#36c9e5;letter-spacing:3px;margin-bottom:15px}
+.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.12;margin-bottom:20px}
+.hero h1 span{color:#35c9e6}
+.hero>p:last-child{color:#9aabc0;line-height:1.7;max-width:520px}
+.market-overview{margin-bottom:35px}
+h2{font-size:23px;margin-bottom:20px}
+.market-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.market-tabs button{background:#102239;color:#c6d7e9;border:1px solid #203b58;padding:12px 17px;border-radius:9px;cursor:pointer}
+.market-tabs button:hover,.market-tabs button.active{background:#123c53;border-color:#29c9e6;color:#fff}
+.market-section{background:#0c1b2d;border:1px solid #1c3048;border-radius:16px;padding:24px;margin-bottom:50px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.section-heading h2{margin-bottom:18px}
+#feedStatus{font-size:11px;color:#35d6a1}
+.market-list{display:grid;gap:10px}
+.market-row{display:flex;justify-content:space-between;align-items:center;padding:17px;background:#102239;border:1px solid #1c344e;border-radius:10px;gap:12px}
+.coin-name{font-weight:bold}
+.coin-symbol{font-size:11px;color:#91a5bc;margin-top:5px}
+.coin-price{font-weight:bold;text-align:right}
+.loading{color:#91a5bc;padding:20px}
+footer{border-top:1px solid #203148;padding:25px 0;color:#8296ad;font-size:12px;line-height:2}
+footer .brand{color:#edf4ff;margin-bottom:8px}
+@media(max-width:600px){.container{padding:25px 16px}.hero{padding:40px 0}.market-section{padding:16px}.market-tabs button{font-size:12px;padding:10px 12px}}
 </style>
+
 </head>
 <body>
 
-<header>
-<div class="logo">NEXORA EXCHANGE</div>
-<div class="tag">DEMO TRADING</div>
-</header>
+  <header class="topbar">
+    <div class="brand">NEXORA <span>EXCHANGE</span></div>
+    <div class="market-status">MARKET DISPLAY</div>
+  </header>
 
-<main>
+  <main class="container">
 
-<section id="home" class="view active">
-<div class="card">
-<div class="muted">TOTAL PORTFOLIO VALUE</div>
-<div class="balance" id="total">$10,000.00</div>
-<div class="small">Your virtual trading account</div>
-</div>
+    <section class="hero">
+      <p class="eyebrow">GLOBAL FINANCIAL MARKETS</p>
+      <h1>One Platform.<br><span>Every Market.</span></h1>
+      <p>Explore cryptocurrency, stocks, commodities and currencies.</p>
+    </section>
 
-<h2>Market Overview</h2>
-<div class="card" id="homeMarkets">Loading markets...</div>
+    <section class="market-overview">
+      <h2>Explore Markets</h2>
+      <div class="market-tabs">
+        <button data-market="crypto">Crypto</button>
+        <button data-market="metals">Gold & Silver</button>
+        <button data-market="energy">Oil & Energy</button>
+        <button data-market="stocks">Stocks</button>
+        <button data-market="forex">Forex</button>
+        <button data-market="indices">Indices</button>
+      </div>
+    </section>
 
-<div class="card">
-<h2>Quick Trade</h2>
-<p class="small">Practice trading with virtual funds.</p>
-<button class="primary" onclick="show('trade')">Start Trading →</button>
-</div>
-</section>
+    <section class="market-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE MARKET EXPLORER</p>
+          <h2 id="marketTitle">Cryptocurrency</h2>
+        </div>
+        <span id="feedStatus">Connecting...</span>
+      </div>
 
-<section id="markets" class="view">
-<h2>Crypto Markets</h2>
-<div class="card">
-<div class="row">
-<b>Live Market Prices</b>
-<button class="secondary" onclick="loadPrices()">Refresh</button>
-</div>
-<p id="status" class="small">Connecting to market data...</p>
-<div id="marketList">Loading...</div>
-</div>
-</section>
+      <div id="marketList" class="market-list">
+        <p class="loading">Loading market data...</p>
+      </div>
+    </section>
 
-<section id="trade" class="view">
-<h2>Demo Trading</h2>
-<div class="card">
-<div class="row">
-<span class="muted">Available USD</span>
-<b id="cash">$10,000.00</b>
-</div>
+    <footer>
+      <div class="brand">NEXORA EXCHANGE</div>
+      <p>Informational market display only. No trading or financial services.</p>
+      <p>Market data may be delayed or unavailable.</p>
+    </footer>
 
-<label>Select Cryptocurrency</label>
-<select id="asset">
-<option value="BTC">Bitcoin (BTC)</option>
-<option value="ETH">Ethereum (ETH)</option>
-<option value="SOL">Solana (SOL)</option>
-</select>
+  </main>
 
-<label>Trade Amount (USD)</label>
-<input id="amount" type="number" min="1" placeholder="Enter amount e.g. 100">
-
-<div class="row">
-<span class="muted">Current Price</span>
-<b id="tradePrice">Loading...</b>
-</div>
-
-<div class="btnrow">
-<button class="buy" onclick="trade('BUY')">BUY</button>
-<button class="sell" onclick="trade('SELL')">SELL</button>
-</div>
-<div id="message"></div>
-</div>
-</section>
-
-<section id="wallet" class="view">
-<h2>My Wallet</h2>
-<div class="card">
-<div class="muted">TOTAL PORTFOLIO VALUE</div>
-<div class="balance" id="walletTotal">$10,000.00</div>
-<div class="muted">Virtual account balance and assets</div>
-</div>
-<div class="card">
-<h2>Available USD</h2>
-<div class="balance" id="walletCash">$10,000.00</div>
-<h2>Your Crypto Assets</h2>
-<div id="holdings"></div>
-</div>
-<div class="card">
-<h2>Deposit & Withdraw</h2>
-<div class="notice">Real deposits and withdrawals are disabled. This is a virtual demo wallet. Never send cryptocurrency to this prototype.</div>
-</div>
-</section>
-
-<section id="history" class="view">
-<h2>Transaction History</h2>
-<div class="card" id="historyList">
-<p class="small">No transactions yet.</p>
-</div>
-</section>
-
-<section id="support" class="view">
-<h2>Customer Support</h2>
-<div class="card">
-<h3>Nexora Help Centre</h3>
-<p class="small">Welcome to Nexora Exchange support.</p>
-<label>Your Email</label>
-<input id="email" type="email" placeholder="Enter your email">
-<label>Message</label>
-<input id="supportMessage" placeholder="How can we help?">
-<button class="primary" onclick="prepareSupport()">Prepare Email</button>
-<p id="supportStatus" class="small"></p>
-</div>
-</section>
-
-<footer>NEXORA EXCHANGE · DEMO VERSION · 2026</footer>
-</main>
-
-<nav class="tabs">
-<button class="tab active" onclick="show('home',this)">⌂<br>Home</button>
-<button class="tab" onclick="show('markets',this)">▥<br>Markets</button>
-<button class="tab" onclick="show('trade',this)">⇄<br>Trade</button>
-<button class="tab" onclick="show('wallet',this)">▣<br>Wallet</button>
-<button class="tab" onclick="show('history',this)">◷<br>History</button>
-<button class="tab" onclick="show('support',this)">☏<br>Support</button>
-</nav>
-
-<script>
-const coins=['BTC','ETH','SOL'];
-const names={BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana'};
-let prices={};
-let cash=10000;
-let hold={BTC:0,ETH:0,SOL:0};
-let history=[];
-
-const money=n=>'$'+Number(n).toLocaleString('en-US',{
-minimumFractionDigits:2,maximumFractionDigits:2
-});
-
-function show(id,button){
-document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-if(button)button.classList.add('active');
-render();
-}
-
-async function loadPrices(){
-document.getElementById('status').textContent='Updating live prices...';
-try{
-const symbols=['BTCUSDT','ETHUSDT','SOLUSDT'];
-const results=await Promise.all(symbols.map(async s=>{
-const r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol='+s);
-if(!r.ok)throw Error('Price unavailable');
-return await r.json();
-}));
-results.forEach(x=>prices[x.symbol.replace('USDT','')]=Number(x.price));
-document.getElementById('status').textContent='Live market data · Updated '+new Date().toLocaleTimeString();
-render();
-}catch(e){
-document.getElementById('status').textContent='Live prices unavailable. Check your internet connection.';
-}
-}
-
-function trade(side){
-const asset=document.getElementById('asset').value;
-const amount=Number(document.getElementById('amount').value);
-const message=document.getElementById('message');
-if(!prices[asset]){
-message.textContent='Wait for market prices.';
-return;
-}
-if(!Number.isFinite(amount)||amount<=0){
-message.textContent='Enter a valid amount.';
-return;
-}
-const qty=amount/prices[asset];
-if(side==='BUY'){
-if(amount>cash){
-message.textContent='Insufficient virtual USD.';
-return;
-}
-cash-=amount;
-hold[asset]+=qty;
-}else{
-if(qty>hold[asset]){
-message.textContent='Insufficient '+asset+' balance.';
-return;
-}
-cash+=amount;
-hold[asset]-=qty;
-}
-history.push({
-side,asset,amount,qty,time:new Date().toLocaleString()
-});
-message.textContent=side+' '+asset+' demo trade completed!';
-document.getElementById('amount').value='';
-render();
-}
-
-function render(){
-let total=cash;
-coins.forEach(c=>total+=hold[c]*(prices[c]||0));
-
-document.getElementById('total').textContent=money(total);
-document.getElementById('walletTotal').textContent=money(total);
-document.getElementById('cash').textContent=money(cash);
-document.getElementById('walletCash').textContent=money(cash);
-
-const marketHTML=coins.map(c=>`
-<div class="market row">
-<div class="coin">
-<div class="coinicon">${c==='BTC'?'₿':c==='ETH'?'◆':'◎'}</div>
-<div><b>${names[c]}</b><div class="small">${c}/USDT</div></div>
-</div>
-<div class="price">${prices[c]?money(prices[c]):'Unavailable'}</div>
-</div>`).join('');
-
-document.getElementById('homeMarkets').innerHTML=marketHTML;
-document.getElementById('marketList').innerHTML=marketHTML;
-
-document.getElementById('tradePrice').textContent=
-prices[document.getElementById('asset').value]
-?money(prices[document.getElementById('asset').value])
-:'Unavailable';
-
-document.getElementById('holdings').innerHTML=coins.map(c=>`
-<div class="market row">
-<span>${c}</span>
-<b>${hold[c].toFixed(8)}</b>
-</div>`).join('');
-
-document.getElementById('historyList').innerHTML=history.length?
-history.slice().reverse().map(t=>`
-<div class="market row">
-<div>
-<b class="${t.side==='BUY'?'green':'blue'}">${t.side} ${t.asset}</b>
-<div class="small">${t.time}</div>
-</div>
-<b>${money(t.amount)}</b>
-</div>`).join('')
-:'<p class="small">No transactions yet.</p>';
-}
-
-function prepareSupport(){
-const email=document.getElementById('email').value.trim();
-const msg=document.getElementById('supportMessage').value.trim();
-if(!email||!msg){
-document.getElementById('supportStatus').textContent='Complete both fields.';
-return;
-}
-const subject=encodeURIComponent('Nexora Exchange Support');
-const body=encodeURIComponent('From: '+email+'\n\n'+msg);
-document.getElementById('supportStatus').textContent='Opening your email application...';
-window.location.href='mailto:?subject='+subject+'&body='+body;
-}
-
-document.getElementById('asset').addEventListener('change',render);
-
-render();
-loadPrices();
-setInterval(loadPrices,30000);
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
