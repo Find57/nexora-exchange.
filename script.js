@@ -279,3 +279,48 @@ marketSearch.addEventListener("input", function () {
     row.style.display = text.includes(query) ? "flex" : "none";
   });
 });
+const savedWatchlist = new Set(
+  JSON.parse(localStorage.getItem("nexoraWatchlist") || "[]")
+);
+
+function addWatchlistButtons() {
+  document.querySelectorAll("#marketList .market-row").forEach(row => {
+    if (row.querySelector(".watch-button")) return;
+
+    const name = row.querySelector(".coin-name")?.textContent;
+    const symbol = row.querySelector(".coin-symbol")?.textContent;
+
+    if (!name || !symbol) return;
+
+    const button = document.createElement("button");
+    button.className = "watch-button";
+    button.textContent = savedWatchlist.has(symbol) ? "★" : "☆";
+    button.style.cssText =
+      "background:#17324a;color:#35c9e6;border:0;border-radius:8px;padding:10px 14px;font-size:20px;cursor:pointer;margin-left:10px";
+
+    button.addEventListener("click", () => {
+      if (savedWatchlist.has(symbol)) {
+        savedWatchlist.delete(symbol);
+        button.textContent = "☆";
+      } else {
+        savedWatchlist.add(symbol);
+        button.textContent = "★";
+      }
+
+      localStorage.setItem(
+        "nexoraWatchlist",
+        JSON.stringify([...savedWatchlist])
+      );
+    });
+
+    row.appendChild(button);
+  });
+}
+
+const watchObserver = new MutationObserver(addWatchlistButtons);
+
+watchObserver.observe(marketList, {
+  childList: true
+});
+
+addWatchlistButtons();
