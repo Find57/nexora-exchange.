@@ -140,3 +140,83 @@ setInterval(() => {
     loadCryptoPrices();
   }
 }, 30000);
+let priceChart = null;
+
+async function loadPriceChart(symbol) {
+  const status = document.getElementById("chartStatus");
+  status.textContent = "Loading historical prices...";
+
+  try {
+    const response = await fetch(
+      `https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=1h&limit=24`
+    );
+
+    if (!response.ok) throw new Error("Chart data unavailable");
+
+    const candles = await response.json();
+
+    const labels = candles.map(candle =>
+      new Date(candle[0]).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      })
+    );
+
+    const prices = candles.map(candle => Number(candle[4]));
+
+    const canvas = document.getElementById("priceChart");
+
+    if (priceChart) priceChart.destroy();
+
+    priceChart = new Chart(canvas, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: symbol.replace("USDT", "") + " Price (USDT)",
+          data: prices,
+          borderColor: "#35c9e6",
+          backgroundColor: "rgba(53,201,230,0.12)",
+          fill: true,
+          tension: 0.35,
+          pointRadius: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: "#edf4ff" }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: "#91a5bc", maxTicksLimit: 6 },
+            grid: { color: "#203148" }
+          },
+          y: {
+            ticks: { color: "#91a5bc" },
+            grid: { color: "#203148" }
+          }
+        }
+      }
+    });
+
+    status.textContent = "Last 24 hourly prices · Binance";
+  } catch (error) {
+    status.textContent = "Chart data unavailable. Please try again.";
+  }
+}
+
+document.querySelectorAll(".chart-coin").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".chart-coin").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    loadPriceChart(button.dataset.symbol);
+  });
+});
+
+loadPriceChart("BTCUSDT");
