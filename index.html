@@ -1,118 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <title>Nexora Exchange | Global Markets</title>
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c14">
+<title>Nexora Exchange | Digital Asset Trading</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#07111f;color:#edf4ff;font-family:Arial,sans-serif}
-.topbar{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1c2c42;background:#091525}
-.brand{font-size:19px;font-weight:800;letter-spacing:2px}
-.brand span{color:#28c8e8}
-.market-status{font-size:10px;color:#36d6a0;border:1px solid #245d50;padding:8px 12px;border-radius:20px}
-.container{max-width:1150px;margin:auto;padding:35px 5%}
-.hero{padding:55px 0 65px}
-.eyebrow{font-size:11px;color:#36c9e5;letter-spacing:3px;margin-bottom:15px}
-.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.12;margin-bottom:20px}
-.hero h1 span{color:#35c9e6}
-.hero>p:last-child{color:#9aabc0;line-height:1.7;max-width:520px}
-.market-overview{margin-bottom:35px}
-h2{font-size:23px;margin-bottom:20px}
-.market-tabs{display:flex;gap:10px;flex-wrap:wrap}
-.market-tabs button{background:#102239;color:#c6d7e9;border:1px solid #203b58;padding:12px 17px;border-radius:9px;cursor:pointer}
-.market-tabs button:hover,.market-tabs button.active{background:#123c53;border-color:#29c9e6;color:#fff}
-.market-section{background:#0c1b2d;border:1px solid #1c3048;border-radius:16px;padding:24px;margin-bottom:50px}
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.section-heading h2{margin-bottom:18px}
-#feedStatus{font-size:11px;color:#35d6a1}
-.market-list{display:grid;gap:10px}
-.market-row{display:flex;justify-content:space-between;align-items:center;padding:17px;background:#102239;border:1px solid #1c344e;border-radius:10px;gap:12px}
-.coin-name{font-weight:bold}
-.coin-symbol{font-size:11px;color:#91a5bc;margin-top:5px}
-.coin-price{font-weight:bold;text-align:right}
-.loading{color:#91a5bc;padding:20px}
-footer{border-top:1px solid #203148;padding:25px 0;color:#8296ad;font-size:12px;line-height:2}
-footer .brand{color:#edf4ff;margin-bottom:8px}
-@media(max-width:600px){.container{padding:25px 16px}.hero{padding:40px 0}.market-section{padding:16px}.market-tabs button{font-size:12px;padding:10px 12px}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080c14;color:#e9edf5;font-family:Arial,sans-serif}
+header{height:66px;border-bottom:1px solid #202735;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0c111b;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px;color:#fff}
+.logo span{color:#16b8e8}
+nav{display:flex;gap:24px}
+nav a{color:#aab4c5;text-decoration:none;font-size:14px}
+nav a:hover{color:#16b8e8}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{padding:10px 17px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+.login{background:#202a39;color:white}
+.signup{background:#16b8e8;color:#07101b}
+.notice{background:#111d2b;color:#8eabc0;padding:10px 20px;font-size:12px;border-bottom:1px solid #253348}
+main{padding:20px;max-width:1600px;margin:auto}
+.market-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-bottom:20px;border-bottom:1px solid #202735}
+.pair{font-size:23px;font-weight:bold}
+.pair small{font-size:12px;color:#8793a5}
+.price{font-size:27px;font-weight:bold;color:#16c784;margin-top:8px}
+.green{color:#16c784}
+.red{color:#ea5264}
+.stats{display:flex;gap:27px;flex-wrap:wrap}
+.stat small{display:block;color:#78869a;font-size:11px;margin-bottom:8px}
+.stat strong{font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px 320px;gap:12px;margin-top:16px}
+.panel{background:#0e1521;border:1px solid #202b3b;border-radius:7px;overflow:hidden}
+.panel-title{padding:15px;border-bottom:1px solid #202b3b;font-size:14px;font-weight:bold}
+.chart-head{padding:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.timeframes{display:flex;gap:15px;color:#8290a5;font-size:12px}
+.timeframes span:first-child{color:#16b8e8}
+.chart-placeholder{height:340px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;color:#64748b;background:linear-gradient(135deg,#101c2b,#0b111b)}
+.chart-placeholder b{font-size:35px;color:#16b8e8}
+.chart-placeholder small{font-size:12px}
+.order-row{display:flex;justify-content:space-between;padding:8px 13px;font-size:12px;position:relative}
+.order-row span{z-index:1}
+.order-row.ask{color:#ed6372}
+.order-row.bid{color:#16c784}
+.order-row.ask:before,.order-row.bid:before{content:"";position:absolute;right:0;top:0;bottom:0;width:var(--w);opacity:.10}
+.order-row.ask:before{background:#ed6372}
+.order-row.bid:before{background:#16c784}
+.spread{padding:11px 13px;border-top:1px solid #263244;border-bottom:1px solid #263244;color:#16b8e8;font-size:13px}
+.trade-tabs{display:flex}
+.trade-tabs button{width:50%;padding:14px;border:0;color:#8995a7;background:#172131;font-weight:bold}
+.trade-tabs .active-buy{background:#16c784;color:#06130e}
+.trade-tabs .active-sell{background:#ed5266;color:white}
+.trade-body{padding:15px}
+.trade-body label{display:block;color:#91a0b3;font-size:12px;margin:15px 0 7px}
+.trade-body input{width:100%;padding:12px;background:#080e18;border:1px solid #29374a;border-radius:5px;color:white;outline:none}
+.trade-submit{width:100%;padding:13px;margin-top:20px;border:0;border-radius:5px;background:#16c784;color:#07130e;font-weight:bold}
+.bottom-panel{margin-top:16px}
+.bottom-tabs{display:flex;gap:25px;padding:17px;border-bottom:1px solid #253044;font-size:13px;color:#8795a9;flex-wrap:wrap}
+.bottom-tabs strong{color:#16b8e8}
+.empty{text-align:center;padding:40px;color:#66758b;font-size:13px}
+footer{padding:25px;text-align:center;color:#59677b;font-size:12px}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 290px}.trade-panel{grid-column:2;grid-row:1 / span 2}.chart-panel{grid-column:1}.book-panel{grid-column:1}}
+@media(max-width:650px){
+header{padding:0 12px;height:60px}
+nav{display:none}
+.logo{font-size:19px}
+main{padding:12px}
+.layout{grid-template-columns:1fr}
+.trade-panel,.chart-panel,.book-panel{grid-column:auto;grid-row:auto}
+.stats{gap:15px}
+.chart-placeholder{height:260px}
+.market-top{align-items:flex-start}
+.pair{font-size:20px}
+.price{font-size:23px}
+}
 </style>
-
 </head>
+
 <body>
+<header>
+<div class="logo">NEXORA<span>.</span></div>
+<nav>
+<a href="#">Buy Crypto</a>
+<a href="#">Markets</a>
+<a href="#">Spot</a>
+<a href="#">Futures</a>
+<a href="#">Earn</a>
+</nav>
+<div class="actions">
+<button class="btn login">Log In</button>
+<button class="btn signup">Sign Up</button>
+</div>
+</header>
 
-  <header class="topbar">
-    <div class="brand">NEXORA <span>EXCHANGE</span></div>
-    <div class="market-status">MARKET DISPLAY</div>
-  </header>
+<div class="notice">
+NEXORA EXCHANGE &nbsp; | &nbsp; REAL TRADING INTEGRATION PENDING &nbsp; | &nbsp; MARKET PREVIEW
+</div>
 
-  <main class="container">
-
-    <section class="hero">
-      <p class="eyebrow">GLOBAL FINANCIAL MARKETS</p>
-      <h1>One Platform.<br><span>Every Market.</span></h1>
-      <p>Explore cryptocurrency, stocks, commodities and currencies.</p>
-    </section>
-
-    <section class="market-overview">
-      <h2>Explore Markets</h2>
-      <div class="market-tabs">
-        <button data-market="crypto">Crypto</button>
-        <button data-market="metals">Gold & Silver</button>
-        <button data-market="energy">Oil & Energy</button>
-        <button data-market="stocks">Stocks</button>
-        <button data-market="forex">Forex</button>
-        <button data-market="indices">Indices</button>
-      </div>
-    </section>
-
-    <section class="market-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">LIVE MARKET EXPLORER</p>
-          <h2 id="marketTitle">Cryptocurrency</h2>
-        </div>
-        <span id="feedStatus">Connecting...</span>
-      </div>
-
-<input
-  type="search"
-  id="marketSearch"
-  placeholder="Search Bitcoin, Tesla, Gold, Oil..."
-  style="width:100%;padding:15px;margin:15px 0;background:#102239;color:white;border:1px solid #29445f;border-radius:10px;font-size:14px;"
->
-      
-      <div id="marketList" class="market-list">
-        <p class="loading">Loading market data...</p>
-      </div>
-    </section>
-
-<section class="market-section chart-section">
-  <p class="eyebrow">MARKET ANALYSIS</p>
-  <h2>Crypto Price Charts</h2>
-
-  <div class="market-tabs">
-    <button class="chart-coin active" data-symbol="BTCUSDT">Bitcoin</button>
-    <button class="chart-coin" data-symbol="ETHUSDT">Ethereum</button>
-    <button class="chart-coin" data-symbol="SOLUSDT">Solana</button>
-  </div>
-
-  <p id="chartStatus" class="loading">Loading chart...</p>
-
-  <div style="height:280px;position:relative;margin-top:20px">
-    <canvas id="priceChart"></canvas>
-  </div>
+<main>
+<section class="market-top">
+<div>
+<div class="pair">BTC / USDT <small>Bitcoin</small></div>
+<div class="price" id="btcPrice">Loading...</div>
+</div>
+<div class="stats">
+<div class="stat"><small>24H CHANGE</small><strong class="green" id="change">--</strong></div>
+<div class="stat"><small>24H HIGH</small><strong id="high">--</strong></div>
+<div class="stat"><small>24H LOW</small><strong id="low">--</strong></div>
+<div class="stat"><small>24H VOLUME</small><strong id="volume">--</strong></div>
+</div>
 </section>
 
-    <footer>
-      <div class="brand">NEXORA EXCHANGE</div>
-      <p>Informational market display only. No trading or financial services.</p>
-      <p>Market data may be delayed or unavailable.</p>
-    </footer>
+<section class="layout">
 
-  </main>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="script.js"></script>
+<div class="panel chart-panel">
+<div class="panel-title">BTC/USDT Chart</div>
+<div class="chart-head">
+<div class="timeframes">
+<span>15m</span><span>1H</span><span>4H</span><span>1D</span><span>1W</span>
+</div>
+<span style="font-size:12px;color:#16b8e8">TradingView integration pending</span>
+</div>
+<div class="chart-placeholder">
+<b>₿</b>
+<strong>Trading Chart</strong>
+<small>Advanced live chart will be connected in the next phase.</small>
+</div>
+</div>
+
+<div class="panel book-panel">
+<div class="panel-title">Order Book</div>
+<div style="display:flex;justify-content:space-between;padding:12px;font-size:11px;color:#8290a5">
+<span>Price (USDT)</span><span>Amount (BTC)</span>
+</div>
+<div id="asks">
+<div class="order-row ask"><span>Market data loading</span><span>--</span></div>
+</div>
+<div class="spread" id="spread">Spread: --</div>
+<div id="bids">
+<div class="order-row bid"><span>Market data loading</span><span>--</span></div>
+</div>
+</div>
+
+<div class="panel trade-panel">
+<div class="trade-tabs">
+<button id="buyTab" class="active-buy" onclick="setTrade('buy')">BUY</button>
+<button id="sellTab" onclick="setTrade('sell')">SELL</button>
+</div>
+<div class="trade-body">
+<div style="font-size:12px;color:#8c9aaf">Spot Trading</div>
+<label>Order Type</label>
+<input value="Market Order" readonly>
+<label>Price</label>
+<input id="tradePrice" value="Market Price" readonly>
+<label>Amount (USDT)</label>
+<input id="amount" type="number" placeholder="Enter amount">
+<label>Estimated BTC</label>
+<input id="estimated" value="0.00000000" readonly>
+<button class="trade-submit" id="tradeButton" onclick="previewTrade()">Buy BTC</button>
+<div id="tradeMessage" style="font-size:11px;color:#8b9aaf;margin-top:12px">Preview only. Real order execution is not connected.</div>
+</div>
+</div>
+
+</section>
+
+<div class="panel bottom-panel">
+<div class="bottom-tabs"><strong>Open Orders</strong><span>Order History</span><span>Trade History</span><span>Assets</span></div>
+<div class="empty">Log in to view your trading activity.</div>
+</div>
+</main>
+
+<footer>© 2026 NEXORA EXCHANGE. Digital asset trading platform.</footer>
+
+<script>
+let currentPrice=0;
+let tradeSide="buy";
+
+async function loadMarket(){
+try{
+const r=await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT");
+if(!r.ok)throw new Error("Market unavailable");
+const d=await r.json();
+currentPrice=Number(d.lastPrice);
+document.getElementById("btcPrice").textContent="$"+currentPrice.toLocaleString("en-US",{maximumFractionDigits:2});
+document.getElementById("change").textContent=Number(d.priceChangePercent).toFixed(2)+"%";
+document.getElementById("change").className=Number(d.priceChangePercent)>=0?"green":"red";
+document.getElementById("high").textContent="$"+Number(d.highPrice).toLocaleString();
+document.getElementById("low").textContent="$"+Number(d.lowPrice).toLocaleString();
+document.getElementById("volume").textContent=Number(d.volume).toFixed(2)+" BTC";
+document.getElementById("tradePrice").value=currentPrice;
+updateEstimate();
+}catch(e){
+document.getElementById("btcPrice").textContent="Market unavailable";
+}
+}
+
+async function loadBook(){
+try{
+const r=await fetch("https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=6");
+if(!r.ok)throw new Error();
+const d=await r.json();
+document.getElementById("asks").innerHTML=d.asks.slice().reverse().map(x=>`<div class="order-row ask"><span>${Number(x[0]).toLocaleString()}</span><span>${Number(x[1]).toFixed(5)}</span></div>`).join("");
+document.getElementById("bids").innerHTML=d.bids.map(x=>`<div class="order-row bid"><span>${Number(x[0]).toLocaleString()}</span><span>${Number(x[1]).toFixed(5)}</span></div>`).join("");
+let spread=Number(d.asks[0][0])-Number(d.bids[0][0]);
+document.getElementById("spread").textContent="Spread: $"+spread.toFixed(2);
+}catch(e){}
+}
+
+function updateEstimate(){
+let amount=Number(document.getElementById("amount").value);
+document.getElementById("estimated").value=currentPrice>0&&amount>0?(amount/currentPrice).toFixed(8):"0.00000000";
+}
+
+document.getElementById("amount").addEventListener("input",updateEstimate);
+
+function setTrade(side){
+tradeSide=side;
+document.getElementById("buyTab").className=side==="buy"?"active-buy":"";
+document.getElementById("sellTab").className=side==="sell"?"active-sell":"";
+document.getElementById("tradeButton").textContent=(side==="buy"?"Buy":"Sell")+" BTC";
+document.getElementById("tradeButton").style.background=side==="buy"?"#16c784":"#ed5266";
+document.getElementById("tradeButton").style.color="white";
+}
+
+function previewTrade(){
+document.getElementById("tradeMessage").textContent="Preview only: real trading is not connected. No order was placed.";
+}
+
+loadMarket();
+loadBook();
+setInterval(loadMarket,10000);
+setInterval(loadBook,5000);
+</script>
 </body>
 </html>
